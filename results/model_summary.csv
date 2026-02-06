@@ -1,0 +1,16 @@
+Symbol,Total_Rows,Train_Rows,Test_Rows,RF_F1,GB_F1,Best_Model,Final_Model,Best_Threshold,Accuracy,Precision,Recall,F1_Score,Baseline,True_Positives,False_Negatives,Top_Feature
+SHINE,1939,1551,388,45.80%,43.67%,Random Forest,Random Forest,0.45,47.94%,45.28%,80.35%,57.92%,44.59%,139,34,Close_Ratio_5
+SANIMA,2542,2033,509,44.90%,35.75%,Random Forest,Random Forest,0.45,45.58%,44.04%,79.39%,56.65%,44.79%,181,47,Close_Ratio_20
+HIDCL,1894,1515,379,31.39%,31.22%,Random Forest,Random Forest,0.45,47.23%,42.42%,59.39%,49.49%,43.54%,98,67,Close_Ratio_250
+NICL,1953,1562,391,39.19%,36.75%,Random Forest,Random Forest,0.45,48.08%,42.07%,71.25%,52.90%,40.92%,114,46,Close_Ratio_5
+EBL,2601,2080,521,62.46%,43.56%,Random Forest,Random Forest,0.45,49.90%,49.28%,94.88%,64.87%,48.75%,241,13,Close_Ratio_250
+NHPC,2467,1973,494,38.95%,21.84%,Random Forest,Random Forest,0.45,48.99%,41.84%,60.29%,49.40%,41.30%,123,81,Close_Ratio_250
+NABIL,2548,2038,510,45.95%,40.23%,Random Forest,Random Forest,0.45,52.75%,41.98%,63.40%,50.51%,38.04%,123,71,Close_Ratio_2
+SBI,2505,2004,501,40.85%,28.40%,Random Forest,Random Forest,0.45,48.50%,45.60%,73.45%,56.27%,45.11%,166,60,Close_Ratio_2
+UPPER,1339,1071,268,15.17%,19.44%,Gradient Boosting,Random Forest,0.45,51.87%,41.67%,63.11%,50.19%,38.43%,65,38,Close_Ratio_20
+NLIC,2411,1928,483,36.61%,24.32%,Random Forest,Random Forest,0.45,44.72%,38.51%,57.29%,46.06%,41.20%,114,85,Close_Ratio_20
+GFCL,1749,1399,350,53.08%,48.25%,Random Forest,Random Forest,0.45,42.86%,41.62%,96.53%,58.16%,41.14%,139,5,Close_Ratio_250
+GBIME,2142,1713,429,40.12%,34.48%,Random Forest,Random Forest,0.45,48.95%,43.57%,66.67%,52.70%,42.66%,122,61,Close_Ratio_60
+NICA,2332,1865,467,54.25%,48.72%,Random Forest,Random Forest,0.45,38.76%,38.38%,97.22%,55.03%,38.54%,175,5,Close_Ratio_5
+NTC,2626,2100,526,45.37%,36.89%,Random Forest,Random Forest,0.45,47.53%,44.85%,71.73%,55.19%,45.06%,170,67,Close_Ratio_5
+CHCL,3077,2461,616,33.26%,17.99%,Random Forest,Random Forest,0.45,47.73%,43.00%,66.04%,52.08%,43.02%,175,90,Close_Ratio_20

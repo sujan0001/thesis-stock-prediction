@@ -1,0 +1,17 @@
+,Value
+Total_Stocks_Analyzed,15
+Avg_Model_Accuracy,47.43%
+Avg_Baseline_Accuracy,42.47%
+Accuracy_Improvement,+4.95%
+Avg_Precision,42.94%
+Avg_Recall,73.40%
+Avg_F1_Score,53.83%
+RF_Average_F1,41.82%
+GB_Average_F1,34.10%
+RF_vs_GB_Advantage,+7.72%
+RF_Wins,14 out of 15
+GB_Wins,1 out of 15
+Best_Performing_Stock,EBL
+Best_F1_Score,64.87%
+Most_Common_Top_Feature,Close_Ratio_5
+Top_Feature_Frequency,4 stocks

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEPSE Stock Prediction System</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">NP</div>
+      <div>
+        <div class="brand-title">NEPSE Stock Prediction System</div>
+        <div class="brand-subtitle">ML-Based Direction Forecasting</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#/dashboard" class="nav-link">Dashboard</a>
+      <a href="#/predict" class="nav-link">Make Prediction</a>
+      <a href="#/history" class="nav-link">Prediction History</a>
+      <a href="#/analysis" class="nav-link">Detailed Analysis</a>
+      <a href="#/data" class="nav-link">Data Manager</a>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- Page 1: Home Dashboard -->
+    <section id="page-dashboard" class="page active">
+      <section class="hero">
+        <div>
+          <h1>NEPSE Stock Prediction System</h1>
+          <p>Transparent ML-driven direction forecasts for 15 NEPSE stocks. Every view shows data freshness, prediction dates, and model transparency for thesis defense readiness.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#/predict">Make Prediction</a>
+            <a class="btn ghost" href="#/history">View History</a>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <div class="status-card">
+            <div class="status-icon">ℹ️</div>
+            <div>
+              <div class="status-title">System Status</div>
+              <div id="system-status">Loading data status…</div>
+            </div>
+          </div>
+          <div class="status-lines" id="system-status-lines"></div>
+        </div>
+      </section>
+
+      <section class="metrics">
+        <div class="metric-card">
+          <div class="metric-label">Average Precision</div>
+          <div class="metric-value" id="metric-precision">--</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Stocks Tracked</div>
+          <div class="metric-value" id="metric-stocks">15</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Total Predictions Made</div>
+          <div class="metric-value" id="metric-predictions">--</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Data Points Available</div>
+          <div class="metric-value" id="metric-data-points">--</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Quick Predictions</h2>
+            <p>Snapshot of tomorrow’s directional forecasts per stock with freshness warnings.</p>
+          </div>
+          <a class="btn small" href="#/predict">Open Stock Selector</a>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Stock</th>
+                <th>Current Price (as of)</th>
+                <th>Prediction (for)</th>
+                <th>Confidence</th>
+                <th>Data Age</th>
+              </tr>
+            </thead>
+            <tbody id="quick-predictions-body">
+              <tr><td colspan="5">Loading predictions…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel nav-panel">
+        <div class="nav-actions">
+          <a class="btn large" href="#/predict">Make Prediction</a>
+          <a class="btn large ghost" href="#/history">View History</a>
+          <a class="btn large ghost" href="#/analysis">Model Performance</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- Page 2: Stock Selection & Prediction -->
+    <section id="page-predict" class="page">
+      <div class="page-header">
+        <h2>Stock Selection &amp; Prediction</h2>
+        <p>Select a stock to view tomorrow’s prediction with full data context.</p>
+      </div>
+
+      <div class="panel">
+        <label class="input-label" for="stock-selector">Choose Stock</label>
+        <select id="stock-selector" class="input-control"></select>
+        <div class="context-banner" id="context-banner">Loading context…</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="prediction-display" id="prediction-display">
+            <div class="prediction-direction">--</div>
+            <div class="prediction-prob">--</div>
+            <div class="prediction-confidence">--</div>
+          </div>
+          <div class="card" id="stock-info-card">
+            <div class="card-title">Current Stock Info</div>
+            <div class="card-grid" id="stock-info-grid"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <canvas id="prob-chart" height="200"></canvas>
+          <div class="explanation" id="prediction-explainer"></div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <a class="btn primary" href="#/analysis" id="btn-detailed-analysis">View Detailed Analysis</a>
+        <a class="btn ghost" href="#/history" id="btn-history">View Historical Predictions</a>
+      </div>
+
+      <div class="disclaimer">
+        ⚠️ Important: This is a predictive model based on historical patterns. Not financial advice. Conduct your own research before investing.
+      </div>
+    </section>
+
+    <!-- Page 3: Prediction History -->
+    <section id="page-history" class="page">
+      <div class="page-header">
+        <h2>Prediction History</h2>
+        <p>Compare historical predictions against actual outcomes with filters.</p>
+      </div>
+
+      <div class="panel">
+        <div class="filters-row">
+          <div>
+            <label class="input-label" for="history-stock-selector">Stock</label>
+            <select id="history-stock-selector" class="input-control"></select>
+          </div>
+          <div>
+            <label class="input-label" for="filter-correctness">Result Filter</label>
+            <select id="filter-correctness" class="input-control">
+              <option value="all">All</option>
+              <option value="correct">Correct only</option>
+              <option value="incorrect">Incorrect only</option>
+            </select>
+          </div>
+          <div>
+            <label class="input-label" for="filter-confidence">Confidence</label>
+            <select id="filter-confidence" class="input-control">
+              <option value="all">All</option>
+              <option value="HIGH">High</option>
+              <option value="MODERATE">Moderate</option>
+              <option value="LOW">Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="summary" id="history-summary">Loading summary…</div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Predicted</th>
+                <th>Actual</th>
+                <th>Result</th>
+                <th>Probability</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body">
+              <tr><td colspan="6">Select a stock to view history.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination" id="history-pagination"></div>
+        <div class="mini-chart">
+          <canvas id="history-chart" height="160"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 4: Detailed Analysis -->
+    <section id="page-analysis" class="page">
+      <div class="page-header">
+        <h2>Detailed Analysis</h2>
+        <p>Explanation of a specific prediction, including probability distribution and context.</p>
+      </div>
+
+      <div class="panel" id="analysis-content">
+        <div class="analysis-header" id="analysis-header">Select a prediction from history or the stock page.</div>
+        <div class="analysis-grid" id="analysis-grid" hidden>
+          <div class="card">
+            <div class="card-title">Prediction Summary</div>
+            <div id="analysis-summary"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Probability Distribution</div>
+            <canvas id="analysis-chart" height="160"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-title">Model Reasoning</div>
+            <div id="analysis-reasoning"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Key Features (illustrative)</div>
+            <div id="analysis-features"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Recent Price Trend</div>
+            <canvas id="trend-chart" height="160"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-title">Market Context</div>
+            <div id="market-context"></div>
+          </div>
+        </div>
+        <div class="actions-row">
+          <a class="btn ghost" href="#/history">Back to History</a>
+          <a class="btn ghost" href="#/predict">See Current Prediction</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 5: Data Manager -->
+    <section id="page-data" class="page">
+      <div class="page-header">
+        <h2>Data Manager</h2>
+        <p>Upload, verify, and clean stock data with transparent processing steps.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="card-title">Current Data Inventory</div>
+          <div class="inventory" id="inventory-summary">Loading inventory…</div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Stock</th>
+                  <th>Rows</th>
+                  <th>Date Range</th>
+                  <th>Last Updated</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-table-body">
+                <tr><td colspan="5">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="batch-actions">
+            <button class="btn small" id="btn-verify-all">Verify All Files</button>
+            <button class="btn small" id="btn-clean-all">Clean All Files</button>
+            <button class="btn small primary" id="btn-train-all">Retrain All Models</button>
+          </div>
+        </div>
+
+        <div class="panel upload-panel">
+          <div class="card-title">Upload New Data</div>
+          <p>File format: [SYMBOL]_raw.csv with columns Date, Open, High, Low, Close, Volume, Symbol.</p>
+          <div class="upload-area" id="upload-area">
+            <input type="file" id="file-input" accept=".csv" hidden />
+            <button class="btn" id="btn-browse">Browse Files</button>
+            <p>or drag & drop CSV here</p>
+          </div>
+          <div class="upload-preview" id="upload-preview"></div>
+          <div class="upload-progress" id="upload-progress"></div>
+        </div>
+      </div>
+
+      <div class="pipeline-visual">
+        <div class="pipeline-step">1. Upload</div>
+        <div class="pipeline-step">2. Verify</div>
+        <div class="pipeline-step">3. Clean</div>
+        <div class="pipeline-step">4. Train</div>
+        <div class="pipeline-step">5. Predict</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>

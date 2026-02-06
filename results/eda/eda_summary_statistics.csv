@@ -1,0 +1,14 @@
+,Value
+Total_Records,"34,125"
+Number_of_Stocks,15
+Date_Range,2009-02-08 to 2026-01-06
+UP_Days,"14,368"
+DOWN_Days,"19,757"
+UP_Percentage,42.10%
+DOWN_Percentage,57.90%
+Avg_Close_Price,NPR 669.51
+Avg_Volume,58600 shares
+Top_Correlated_Feature,Trend_250
+Top_Correlation_Value,0.0395
+Weakest_Correlated_Feature,Close_Ratio_5
+Weakest_Correlation_Value,-0.0119
